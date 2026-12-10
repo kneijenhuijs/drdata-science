@@ -13,7 +13,7 @@ const KIT_FORM_IDS = {
 
   forms.forEach(function (form) {
     var source = form.querySelector('input[name="fields[ll_source]"]');
-    var id = source && Object.hasOwn(KIT_FORM_IDS, source.value) ? KIT_FORM_IDS[source.value] : "";
+    var id = source && Object.prototype.hasOwnProperty.call(KIT_FORM_IDS, source.value) ? KIT_FORM_IDS[source.value] : "";
     // Zolang de ID van deze pagina een placeholder is, posten we nergens naartoe.
     var configured = id !== "" && id.indexOf("KIT_FORM_ID") !== 0;
 
@@ -31,7 +31,15 @@ const KIT_FORM_IDS = {
       var rule = field.getAttribute("data-show-if").split("=");
       var control = form.querySelector('[name="fields[' + rule[0] + ']"]');
       if (!control) return;
-      var sync = function () { field.hidden = control.value !== rule[1]; };
+      // Verborgen velden sturen niets mee: uitgeschakelde controls worden niet gepost.
+      var sync = function () {
+        var hide = control.value !== rule[1];
+        field.hidden = hide;
+        field.querySelectorAll("input, select, textarea").forEach(function (el) {
+          el.disabled = hide;
+          if (hide) el.value = "";
+        });
+      };
       control.addEventListener("change", sync);
       sync();
     });

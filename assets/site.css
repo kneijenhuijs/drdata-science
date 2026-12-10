@@ -213,7 +213,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .r-sub, .r-note { color: var(--soft); font-size: 0.8125rem; }
 .t-proposal { background: var(--accent-tint); border-color: var(--accent-line); }
 .t-proposal p + p { margin-top: 0.45rem; }
-.r-rows { display: grid; gap: 0.7rem; margin-bottom: 0.55rem; }
+.r-rows { display: grid; gap: 0.7rem; margin-bottom: 0.55rem; container-type: inline-size; }
 .r-scale { position: relative; height: 1.1rem; font-size: 0.6875rem; }
 .r-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 600; }
 .r-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label val" "track track" "verdict when"; gap: 0.25rem 0.75rem; align-items: center; }
@@ -451,8 +451,6 @@ main > .band:has(.simple-hero) { flex: 1; }
 @media (min-width: 64rem) {
   .hero .wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
   .hero { padding-top: 3.5rem; }
-  .r-row { grid-template-columns: 10rem minmax(0, 1fr) 3.25rem 10.5rem 6.5rem; grid-template-areas: "label track val verdict when"; }
-  .r-scale { margin-left: calc(10rem + 0.75rem); margin-right: calc(3.25rem + 10.5rem + 6.5rem + 2.25rem); }
 }
 @media (max-width: 63.99rem) {
   .signature { position: absolute; top: -1rem; right: 0; width: min(18rem, 70vw); opacity: 0.28; pointer-events: none; }
@@ -504,3 +502,9 @@ main > .band:has(.simple-hero) { flex: 1; }
   .stat { padding: 0.5rem 0.55rem; font-size: 0.75rem; }
 }
 .nowrap { white-space: nowrap; }
+
+/* Rapportrijen naast elkaar alleen als het rapport zelf breed genoeg is, ongeacht de viewport. */
+@container (min-width: 44rem) {
+  .r-row { grid-template-columns: 10rem minmax(0, 1fr) 3.25rem 10.5rem 6.5rem; grid-template-areas: "label track val verdict when"; }
+  .r-scale { margin-left: calc(10rem + 0.75rem); margin-right: calc(3.25rem + 10.5rem + 6.5rem + 2.25rem); }
+}

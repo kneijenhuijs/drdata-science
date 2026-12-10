@@ -40,7 +40,7 @@
       msp: ["msp", "Klantenzoeker voor IT", "door Dr. Data Science", "Voor IT-dienstverleners", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "€1.000 per maand · start voorjaar 2027", "drdata.science/msp"]
     };
     var key = new URLSearchParams(location.search).get("p");
-    var p = key && Object.hasOwn(pages, key) ? pages[key] : pages.home;
+    var p = key && Object.prototype.hasOwnProperty.call(pages, key) ? pages[key] : pages.home;
     document.getElementById("mark").src = "/assets/icons/" + p[0] + ".svg";
     ["name", "by", "who", "title", "price", "meta"].forEach(function (id, i) { document.getElementById(id).textContent = p[i + 1]; });
     var lit = { 4: 1, 15: 1, 26: 1 };
