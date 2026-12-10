@@ -407,11 +407,12 @@ section + section { border-top: 1px solid var(--line); }
 .swatch.line { height: 0.2rem; }
 .sw-actual, .sw-test { background: var(--accent); }
 .sw-expected { background: #7d8791; }
-.sw-control { background: #a9cbc8; }
+.sw-control { background: repeating-linear-gradient(45deg, var(--accent) 0 1.5px, #a9cbc8 1.5px 4px); }
 .map { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 auto; }
 .map path { stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: round; }
 .map .m-test { fill: var(--accent); }
-.map .m-control { fill: #a9cbc8; }
+.map .m-hatch-bg { fill: #a9cbc8; }
+.map .m-hatch-line { stroke: var(--accent); stroke-width: 1.6; }
 .map .m-rest { fill: #e6e3dc; }
 .map .m-pin { fill: var(--ink); }
 .map .m-lead { stroke: var(--ink); stroke-width: 1; }

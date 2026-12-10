@@ -170,7 +170,8 @@ def region_map(geojson_path):
             if area > biggest[0]:
                 biggest = (area, ring)
         if parts:
-            shapes.append(f'<path class="{cls}" d="{"".join(parts)}"/>')
+            fill = ' fill="url(#{p}-hatch)"' if cls == "m-control" else ""
+            shapes.append(f'<path class="{cls}"{fill} d="{"".join(parts)}"/>')
         if name == LABEL_REGION:
             ring = biggest[1]
             label_at = (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
@@ -179,7 +180,13 @@ def region_map(geojson_path):
     lx, ly = label_at
     return f'''<svg class="map" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-labelledby="{{p}}-map-t {{p}}-map-d">
   <title id="{{p}}-map-t">Toetsregio's en vergelijkingsregio's</title>
-  <desc id="{{p}}-map-d">Kaart van de 40 regio's van Nederland. Vier toetsregio's in de accentkleur: Noord-Friesland, Twente, Zuidoost-Noord-Brabant en Zuid-Limburg. Zes vergelijkingsregio's licht getint. Utrecht telt voor 18% mee in de vergelijking.</desc>
+  <desc id="{{p}}-map-d">Kaart van de 40 regio's van Nederland. Vier toetsregio's in de accentkleur: Noord-Friesland, Twente, Zuidoost-Noord-Brabant en Zuid-Limburg. Zes vergelijkingsregio's licht getint en gearceerd. Utrecht telt voor 18% mee in de vergelijking.</desc>
+  <defs>
+    <pattern id="{{p}}-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="5" height="5" class="m-hatch-bg"/>
+      <line x1="0" y1="0" x2="0" y2="5" class="m-hatch-line"/>
+    </pattern>
+  </defs>
   {"".join(shapes)}
   <circle cx="{lx:.0f}" cy="{ly:.0f}" r="4" class="m-pin"/>
   <line x1="{lx - 4:.0f}" y1="{ly:.0f}" x2="{lx - 40:.0f}" y2="{ly:.0f}" class="m-lead"/>
