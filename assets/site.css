@@ -461,7 +461,6 @@ main > .band:has(.simple-hero) { flex: 1; }
 @media (max-width: 47.99rem) {
   .lockup-txt { flex-direction: column; gap: 0; }
   .lockup-by { border: 0; padding: 0; font-size: 0.75rem; }
-  .top-cta { display: none; }
   .hero { padding: 2.25rem 0 9rem; }
   .lead { font-size: 1.0625rem; }
   .stage { margin-top: -6.5rem; }
@@ -473,7 +472,6 @@ main > .band:has(.simple-hero) { flex: 1; }
   .app-main { padding: 0.9rem; }
   .app-grid, .method-grid { grid-template-columns: 1fr; }
   .r-figures { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr; }
   .page { padding-top: 2.5rem; }
   .page > .wrap > section { padding: 2.25rem 0; }
   .example { padding: 1.35rem 1.25rem 1rem; }
@@ -490,3 +488,19 @@ main > .band:has(.simple-hero) { flex: 1; }
 .huisstijl .app-nav li.on svg, .huisstijl .avatar { color: #c9bcff; }
 .huisstijl .avatar { background: rgba(167, 146, 255, 0.18); }
 .huisstijl .app-nav .count { background: #c9bcff; color: #1b1538; }
+
+/* Na de critique */
+.hero .wrap { column-gap: 4rem; }
+.kz-grid > .tile { align-self: start; }
+@media (min-width: 48rem) { .kz-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .msp-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } .msp-grid > .tile { align-self: start; } }
+.app-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.price-table.tiers td:nth-child(2) { color: var(--soft); }
+@media (max-width: 47.99rem) {
+  .top-cta { display: inline-flex; padding: 0 0.8rem; font-size: 0.875rem; }
+  .visual { display: flex; flex-direction: column; }
+  .visual figcaption { order: -1; margin: 0 0 0.6rem; color: var(--band-soft); }
+  .chart .c-axis { font-size: 15px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .stat { padding: 0.5rem 0.55rem; font-size: 0.75rem; }
+}
+.nowrap { white-space: nowrap; }
