@@ -13,5 +13,8 @@ Met de server aan: `node tools/render.cjs` (vereist `playwright`; bv. `NODE_PATH
 Schrijft `assets/og/*.png` en `docs/screenshots/*.png`.
 
 ## Kit
-Het form-ID staat op één plek: `KIT_FORM_ID` in `assets/form.js`. Custom fields in Kit:
-`ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`, `consent`, `belkaarten`, `meettool`, `aantal_klanten`.
+Eén Kit-formulier per aanbodpagina, met dezelfde instellingen (dubbele opt-in, redirect naar
+`https://drdata.science/bedankt/?p=<pagina>`). De ID's staan op één plek: `KIT_FORM_IDS` in
+`assets/form.js`. Zolang de ID van een pagina een placeholder is, blijft de knop daar uit.
+Custom fields in Kit: `ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`,
+`consent`, `belkaarten`, `meettool`, `aantal_klanten`.
