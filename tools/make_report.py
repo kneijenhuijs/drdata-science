@@ -201,7 +201,7 @@ def report(prefix, bar_title, geojson_path):
               <p>Je geeft €3.000 per maand minder uit en houdt naar schatting <strong>€3.500 tot €4.500 meer winst</strong> over.</p>
               <p class="mock-muted">Waarom Google Shopping? Daar levert de volgende €1.000 naar verwachting nog €2.000 op.</p>
               <div class="mock-btns" aria-hidden="true"><span class="mock-btn primary">Ja, doen</span><span class="mock-btn">Nee</span></div>
-              <p class="mock-muted" id="toegang-regel">Pas na jouw ja verandert er iets.</p>
+              <p class="mock-muted" id="toegang-regel">Na jouw ja passen wij het aan in je advertentieaccount. Je ziet elke wijziging terug in je logboek.</p>
             </div>
 
             <div class="r-block">
