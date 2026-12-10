@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>OG-afbeelding</title>
+  <style>
+    html, body { margin: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      box-sizing: border-box;
+      padding: 72px 80px;
+      background: #fbfaf7;
+      color: #1b1f24;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      border-top: 16px solid #0f5a5e;
+    }
+    .eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0f5a5e; margin-bottom: 28px; }
+    h1 { font-size: 60px; line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 1000px; }
+    .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; color: #4a525c; }
+    .foot strong { color: #1b1f24; }
+  </style>
+</head>
+<body>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <div class="foot"><strong>Dr. Data Science</strong><span id="meta">drdata.science</span></div>
+  <script>
+    var pages = {
+      home: ["Dr. Data Science", "Slimme systemen die je meer klanten opleveren en minder verspild advertentiegeld.", "drdata.science"],
+      advertentietest: ["Advertentietest voor webshops", "Weet wat je advertenties écht opleveren.", "drdata.science/advertentietest"],
+      bureaus: ["Advertentietest voor bureaus", "Laat je klanten zien wat jouw campagnes écht opleveren.", "drdata.science/bureaus"],
+      klantenzoeker: ["Klantenzoeker voor B2B-bedrijven", "Nieuwe klanten, zonder dat je zelf hoeft te zoeken of te schrijven.", "drdata.science/klantenzoeker"],
+      msp: ["Klantenzoeker voor IT-bedrijven", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "drdata.science/msp"]
+    };
+    var key = new URLSearchParams(location.search).get("p");
+    var p = key && Object.prototype.hasOwnProperty.call(pages, key) ? pages[key] : pages.home;
+    document.getElementById("eyebrow").textContent = p[0];
+    document.getElementById("title").textContent = p[1];
+    document.getElementById("meta").textContent = p[2];
+  </script>
+</body>
+</html>
