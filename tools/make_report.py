@@ -101,7 +101,7 @@ def ring_area(ring):
 
 
 def region_map(geojson_path):
-    data = json.loads(Path(geojson_path).read_text())
+    data = json.loads(Path(geojson_path).read_text(encoding="utf-8"))
     min_x, max_x, min_y, max_y = 10000, 280000, 300000, 625000
 
     def proj(pt):
@@ -245,10 +245,10 @@ def field_map(prefix, geojson_path):
 
 
 def inject(path, name, block):
-    html = path.read_text()
+    html = path.read_text(encoding="utf-8")
     pattern = re.compile(rf"(<!-- gen:{name} -->).*?(<!-- /gen:{name} -->)", re.S)
     assert pattern.search(html), f"marker gen:{name} ontbreekt in {path}"
-    path.write_text(pattern.sub(lambda m: m.group(1) + "\n          " + block + "\n          " + m.group(2), html))
+    path.write_text(pattern.sub(lambda m: m.group(1) + "\n          " + block + "\n          " + m.group(2), html), encoding="utf-8")
 
 
 if __name__ == "__main__":

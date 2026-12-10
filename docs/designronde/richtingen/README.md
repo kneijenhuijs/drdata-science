@@ -4,8 +4,9 @@ Alleen de bovenste helft van de pagina. Tekst is ongewijzigd (goedgekeurde copy)
 microcopy in het appvenster (menu: Rapport, Toetsen, Voorstellen, Logboek, Instellingen; vensterbalk).
 Fonts zijn zelf gehost (OFL, via Google Fonts gedownload, geen runtime-requests).
 
-Bekijken: `python3 -m http.server 8765` in de repo-root, dan `/design/richtingen/<richting>/`.
-Screenshots: `screenshots/<richting>-{desktop,mobiel}.png` (eerste scherm) en `-volledig.png` (hele visual).
+Koen koos richting B (Meetnet); die is doorgevoerd op de hele site. De werkpagina's van de drie
+richtingen zijn niet bewaard, alleen de screenshots in deze map:
+`<richting>-{desktop,mobiel}.png` (eerste scherm) en `<richting>-{desktop,mobiel}-volledig.png` (hele visual).
 
 Gemeenschappelijk in alle drie:
 - Productmerk "Advertentietest" met eigen teken (cirkel half gevuld: met en zonder advertenties),
