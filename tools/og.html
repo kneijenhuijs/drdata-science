@@ -36,7 +36,7 @@
       msp: ["Klantenzoeker voor IT-bedrijven", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "drdata.science/msp"]
     };
     var key = new URLSearchParams(location.search).get("p");
-    var p = key && Object.hasOwn(pages, key) ? pages[key] : pages.home;
+    var p = key && Object.prototype.hasOwnProperty.call(pages, key) ? pages[key] : pages.home;
     document.getElementById("eyebrow").textContent = p[0];
     document.getElementById("title").textContent = p[1];
     document.getElementById("meta").textContent = p[2];
