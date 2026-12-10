@@ -11,4 +11,4 @@ Schrijft `assets/og/*.png` en `docs/screenshots/*.png`.
 
 ## Kit
 Het form-ID staat op één plek: `KIT_FORM_ID` in `assets/form.js`. Custom fields in Kit:
-`ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`, `consent`.
+`ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`, `consent`, `belkaarten`.
