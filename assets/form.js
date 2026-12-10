@@ -5,6 +5,8 @@ const KIT_FORM_ID = "KIT_FORM_ID";
 (function () {
   var params = new URLSearchParams(window.location.search);
   var forms = document.querySelectorAll("form[data-kit]");
+  // Zolang het placeholder-ID er staat, posten we nergens naartoe.
+  var configured = KIT_FORM_ID !== "KIT_FORM_ID";
 
   forms.forEach(function (form) {
     form.action = "https://app.kit.com/forms/" + encodeURIComponent(KIT_FORM_ID) + "/subscriptions";
@@ -15,6 +17,6 @@ const KIT_FORM_ID = "KIT_FORM_ID";
     });
 
     var button = form.querySelector('button[type="submit"]');
-    if (button) button.disabled = false;
+    if (button) button.disabled = !configured;
   });
 })();
