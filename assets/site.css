@@ -382,15 +382,54 @@ section + section { border-top: 1px solid var(--line); }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; }
 .panel-title { font-size: 0.8125rem; font-weight: 600; margin: 0 0 0.4rem; }
 
-/* Rapport */
-.roas { display: grid; gap: 0.5rem; }
-.roas-line { margin: 0 0 0.25rem; font-size: 1.0625rem; }
-.roas-line b { font-size: 1.25rem; letter-spacing: -0.01em; }
-.hbar { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.6rem; font-size: 0.8125rem; color: var(--ink-soft); }
-.hbar-track { position: relative; height: 0.9rem; background: #efede7; border-radius: 3px; }
-.hbar-fill { height: 100%; border-radius: 3px; background: #9aa3ad; }
-.hbar-range { position: absolute; top: 0; height: 100%; border-radius: 3px; background: var(--accent); }
-.report-grid { display: grid; gap: 1rem; margin-top: 1.1rem; }
+/* Rapport: antwoord eerst */
+.report { display: grid; gap: 1.25rem; }
+.r-block > p { margin: 0 0 0.5rem; }
+.r-kicker { font-size: 0.8125rem; font-weight: 600; color: var(--ink-soft); }
+.r-headline { font-size: 1.25rem; line-height: 1.3; }
+.r-figures { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
+.r-fig { margin: 0; padding: 0.75rem 0.9rem; border-radius: 8px; border: 1px solid var(--line); }
+.r-fig strong { font-size: 1.75rem; line-height: 1.3; letter-spacing: -0.02em; }
+.r-fig.meta { color: var(--ink-soft); background: #f4f2ed; }
+.r-fig.meta strong { color: #5d6570; }
+.r-fig.ours { background: var(--accent-tint); border-color: #c9dcda; }
+.r-fig.ours strong { color: var(--accent); }
+.r-sub { color: var(--ink-soft); }
+.r-title { font-weight: 700; font-size: 1rem; }
+.r-note { color: var(--ink-soft); font-size: 0.875rem; }
+.r-rows { display: grid; gap: 0.75rem; margin-bottom: 0.6rem; }
+.r-scale { position: relative; height: 1.1rem; font-size: 0.75rem; color: var(--ink); }
+.r-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 600; }
+.r-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label val" "track track" "verdict when";
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+.r-label { grid-area: label; font-weight: 600; }
+.r-val { grid-area: val; font-weight: 700; }
+.r-track { grid-area: track; position: relative; height: 0.9rem; background: #efede7; border-radius: 3px; }
+.r-bar { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; }
+.r-bar.good { background: #2e7d4f; }
+.r-bar.bad { background: #b3261e; }
+.r-limit { position: absolute; top: -0.3rem; bottom: -0.3rem; border-left: 2px dashed var(--ink); }
+.r-verdict { grid-area: verdict; display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; }
+.r-when { grid-area: when; font-size: 0.75rem; color: var(--ink-soft); }
+.dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+.dot.good { background: #2e7d4f; }
+.dot.bad { background: #b3261e; }
+.proposal { border: 1px solid #c9dcda; background: var(--accent-tint); border-radius: 8px; padding: 0.9rem; }
+.proposal > p { margin: 0 0 0.5rem; }
+.proposal .mock-btns { margin: 0.25rem 0 0.5rem; }
+.meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-bottom: 0.5rem; font-size: 0.75rem; text-align: center; }
+.meter span { padding: 0.3rem 0.2rem; background: #efede7; color: var(--ink-soft); }
+.meter span:first-child { border-radius: 4px 0 0 4px; }
+.meter span:last-child { border-radius: 0 4px 4px 0; }
+.meter .on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.r-method { font-size: 0.875rem; }
+.r-method-grid { display: grid; gap: 0.75rem; }
+.r-method .panel-title { font-weight: 400; color: var(--ink); }
 .chart { display: block; width: 100%; height: auto; }
 .chart .c-grid { stroke: #e6e3dc; stroke-width: 1; }
 .chart .c-axis { fill: #5d6570; font-size: 10.5px; }
@@ -399,8 +438,6 @@ section + section { border-top: 1px solid var(--line); }
 .chart .c-expected { fill: none; stroke: #7d8791; stroke-width: 1.6; stroke-dasharray: 4 3; }
 .chart .c-actual { fill: none; stroke: var(--accent); stroke-width: 2; }
 .chart .c-gap { stroke: var(--ink); stroke-width: 1.4; }
-.chart .c-dot { fill: var(--ink); }
-.chart .c-note { fill: var(--ink); font-size: 11px; font-weight: 600; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0.4rem 0 0; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--ink-soft); }
 .legend li { display: flex; align-items: center; gap: 0.35rem; }
 .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; }
@@ -414,17 +451,14 @@ section + section { border-top: 1px solid var(--line); }
 .map .m-hatch-bg { fill: #a9cbc8; }
 .map .m-hatch-line { stroke: var(--accent); stroke-width: 1.6; }
 .map .m-rest { fill: #e6e3dc; }
-.map .m-pin { fill: var(--ink); }
-.map .m-lead { stroke: var(--ink); stroke-width: 1; }
-.map .m-label { fill: var(--ink); font-size: 13px; font-weight: 600; }
-.map-note { font-size: 0.8125rem; margin: 0.4rem 0 0; }
 .map-credit { font-size: 0.6875rem; color: var(--ink-soft); margin: 0.35rem 0 0; }
-.proposal { border: 1px solid #c9dcda; background: var(--accent-tint); border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem; }
-.proposal p { margin: 0; }
 .logbook ol { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; }
-.logbook li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+.logbook li { display: grid; grid-template-columns: 1.1rem 4.6rem 1fr; gap: 0.4rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
 .logbook li:first-child { border-top: 0; }
 .logbook time { color: var(--ink-soft); white-space: nowrap; }
+.mark { font-weight: 700; }
+.mark.good { color: #2e7d4f; }
+.mark.bad { color: #b3261e; }
 .agency-logo { font-weight: 700; color: var(--ink); border: 1px dashed #8a919a; border-radius: 4px; padding: 0.05rem 0.45rem; }
 
 /* Bureau-overzicht */
@@ -482,7 +516,10 @@ section + section { border-top: 1px solid var(--line); }
 
 @media (min-width: 48rem) {
   .card.has-visual { grid-template-columns: 1fr 1fr; }
-  .report-grid { grid-template-columns: 1.4fr 1fr; }
+  .r-figures { grid-template-columns: 1fr 1fr; }
+  .r-row { grid-template-columns: 11rem 1fr 3.5rem 12rem 7rem; grid-template-areas: "label track val verdict when"; }
+  .r-scale { margin-left: calc(11rem + 0.75rem); margin-right: calc(3.5rem + 12rem + 7rem + 2.25rem); }
+  .r-method-grid { grid-template-columns: 1fr 1.4fr; align-items: start; }
 }
 @media (min-width: 64rem) {
   .visual-wide { width: 58rem; margin-left: calc(50% - 29rem); }

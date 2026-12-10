@@ -26,6 +26,16 @@ const KIT_FORM_IDS = {
       if (input) input.value = (params.get(key) || "").slice(0, 200);
     });
 
+    // Velden die alleen bij een bepaald antwoord horen. Zonder JS blijven ze gewoon zichtbaar.
+    form.querySelectorAll("[data-show-if]").forEach(function (field) {
+      var rule = field.getAttribute("data-show-if").split("=");
+      var control = form.querySelector('[name="fields[' + rule[0] + ']"]');
+      if (!control) return;
+      var sync = function () { field.hidden = control.value !== rule[1]; };
+      control.addEventListener("change", sync);
+      sync();
+    });
+
     var button = form.querySelector('button[type="submit"]');
     if (button) button.disabled = !configured;
   });

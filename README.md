@@ -17,4 +17,4 @@ Eén Kit-formulier per aanbodpagina, met dezelfde instellingen (dubbele opt-in, 
 `https://drdata.science/bedankt/?p=<pagina>`). De ID's staan op één plek: `KIT_FORM_IDS` in
 `assets/form.js`. Zolang de ID van een pagina een placeholder is, blijft de knop daar uit.
 Custom fields in Kit: `ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`,
-`consent`, `belkaarten`, `meettool`, `aantal_klanten`.
+`consent`, `belkaarten`, `meettool`, `meettool_naam`, `aantal_klanten`, `auto_versturen`.

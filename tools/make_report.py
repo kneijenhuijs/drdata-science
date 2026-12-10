@@ -1,7 +1,7 @@
 """Genereert het voorbeeldrapport (verzonnen gegevens) voor /advertentietest/ en /bureaus/.
 
 - Kaart: de 40 COROP-gebieden (CBS/PDOK, CC BY 4.0), vereenvoudigd.
-- Grafiek en curve: verzonnen data met een vaste seed.
+- Grafiek: verzonnen data met een vaste seed. Kanaalcijfers in CHANNELS.
 
 Gebruik:
   curl -o corop.json "https://service.pdok.nl/cbs/gebiedsindelingen/2024/wfs/v1_0?request=GetFeature&service=WFS&version=2.0.0&typeName=gebiedsindelingen:coropgebied_gegeneraliseerd&outputFormat=json"
@@ -20,9 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-TEST_REGIONS = {"Twente", "Zuidoost-Noord-Brabant", "Zuid-Limburg", "Noord-Friesland"}
+TEST_REGIONS = {"Twente", "Zuidoost-Noord-Brabant", "Zuid-Limburg", "Noord-Friesland", "Zuidoost-Drenthe", "Zeeuwsch-Vlaanderen"}
 CONTROL_REGIONS = {"Utrecht", "Achterhoek", "Midden-Noord-Brabant", "Noord-Limburg", "Zuidoost-Friesland", "Arnhem/Nijmegen"}
-LABEL_REGION = "Utrecht"
 
 
 def euro(v):
@@ -31,7 +30,7 @@ def euro(v):
 
 def effect_chart():
     rng = random.Random(20261210)
-    days, test_start, lift = 42, 21, 135
+    days, test_start, lift = 56, 28, 135
     expected, actual = [], []
     for d in range(days):
         season = 120 if d % 7 in (5, 6) else (-40 if d % 7 == 1 else 0)
@@ -61,12 +60,12 @@ def effect_chart():
         f'<text x="{left - 6}" y="{y(v) + 4:.1f}" text-anchor="end" class="c-axis">{euro(v)}</text>'
         for v in (1200, 1400, 1600, 1800)
     )
-    gx = x(33)
-    gy1, gy2 = y(expected[33]), y(expected[33] - lift)
+    gx = x(44)
+    gy1, gy2 = y(expected[44]), y(expected[44] - lift)
 
     return f'''<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{{p}}-chart-t {{p}}-chart-d">
   <title id="{{p}}-chart-t">Dagomzet in de toetsregio's</title>
-  <desc id="{{p}}-chart-d">Verzonnen gegevens. Zes weken dagomzet. In de laatste drie weken staan de advertenties uit in de toetsregio's. De echte omzet ligt dan onder de omzet die er met advertenties zou zijn geweest.</desc>
+  <desc id="{{p}}-chart-d">Verzonnen gegevens. Acht weken dagomzet. In de laatste vier weken staan de Meta-advertenties uit in de toetsregio's. De echte omzet ligt dan onder de omzet die je mocht verwachten als de advertenties aan waren gebleven.</desc>
   <rect x="{x(test_start):.1f}" y="{top}" width="{x(days - 1) - x(test_start):.1f}" height="{h - top - bottom}" class="c-test"/>
   <text x="{x(test_start) + 4:.1f}" y="{top + 12}" class="c-axis">Toets: advertenties uit</text>
   {grid}
@@ -74,51 +73,8 @@ def effect_chart():
   <path d="{path(expected)}" class="c-expected"/>
   <path d="{path(actual)}" class="c-actual"/>
   <line x1="{gx:.1f}" x2="{gx:.1f}" y1="{gy1:.1f}" y2="{gy2:.1f}" class="c-gap"/>
-  <text x="{x(test_start) + 4:.1f}" y="{y(1215):.1f}" class="c-note">dit verschil leveren je</text>
-  <text x="{x(test_start) + 4:.1f}" y="{y(1215) + 13:.1f}" class="c-note">advertenties echt op</text>
-  <text x="{left}" y="{h - 8}" class="c-axis">6 weken geleden</text>
+  <text x="{left}" y="{h - 8}" class="c-axis">8 weken geleden</text>
   <text x="{w - right}" y="{h - 8}" text-anchor="end" class="c-axis">gisteren</text>
-</svg>'''
-
-
-def response_curve():
-    def f(v):
-        return 7000 * (1 - math.exp(-v / 5000))
-
-    lo, hi = 0.71, 1.26
-    w, h = 400, 200
-    left, right, top, bottom = 48, 12, 12, 30
-    x_max, y_max = 5000, 6000
-
-    def x(v):
-        return left + v * (w - left - right) / x_max
-
-    def y(v):
-        return top + (y_max - v) * (h - top - bottom) / y_max
-
-    steps = [i * 100 for i in range(51)]
-    line = " ".join(f"{'M' if i == 0 else 'L'}{x(s):.1f},{y(f(s)):.1f}" for i, s in enumerate(steps))
-    band = [f"{x(s):.1f},{y(f(s) * hi):.1f}" for s in steps] + [f"{x(s):.1f},{y(f(s) * lo):.1f}" for s in reversed(steps)]
-    grid = "".join(
-        f'<line x1="{left}" x2="{w - right}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="c-grid"/>'
-        f'<text x="{left - 6}" y="{y(v) + 4:.1f}" text-anchor="end" class="c-axis">{euro(v)}</text>'
-        for v in (2000, 4000, 6000)
-    )
-    ticks = "".join(
-        f'<text x="{x(v):.1f}" y="{h - 10}" text-anchor="{a}" class="c-axis">{euro(v)}</text>'
-        for v, a in ((0, "start"), (2500, "middle"), (5000, "end"))
-    )
-    mx = x(1000)
-    return f'''<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-labelledby="{{p}}-curve-t {{p}}-curve-d">
-  <title id="{{p}}-curve-t">Wat extra budget op Meta oplevert</title>
-  <desc id="{{p}}-curve-d">Verzonnen gegevens. Hoe meer extra budget, hoe minder elke extra euro oplevert. De volgende €1.000 levert €900 tot €1.600 omzet op.</desc>
-  {grid}
-  <polygon points="{" ".join(band)}" class="c-band"/>
-  <path d="{line}" class="c-actual"/>
-  <line x1="{mx:.1f}" x2="{mx:.1f}" y1="{y(f(1000) * hi):.1f}" y2="{y(f(1000) * lo):.1f}" class="c-gap"/>
-  <circle cx="{mx:.1f}" cy="{y(f(1000)):.1f}" r="3.5" class="c-dot"/>
-  <text x="{mx + 8:.1f}" y="{y(f(1000) * lo) + 16:.1f}" class="c-note">volgende €1.000: €900 tot €1.600</text>
-  {ticks}
 </svg>'''
 
 
@@ -150,15 +106,14 @@ def region_map(geojson_path):
     def proj(pt):
         return ((pt[0] - min_x) / 1000, (max_y - pt[1]) / 1000)
 
-    shapes, label_at = [], None
+    shapes = []
     for feature in sorted(data["features"], key=lambda f: f["properties"]["statnaam"]):
         name = feature["properties"]["statnaam"]
         cls = "m-test" if name in TEST_REGIONS else "m-control" if name in CONTROL_REGIONS else "m-rest"
-        parts, biggest = [], (0, None)
+        parts = []
         for polygon in feature["geometry"]["coordinates"]:
             outer = polygon[0]
-            area = ring_area(outer)
-            if area < 40_000_000:
+            if ring_area(outer) < 40_000_000:
                 continue
             pts = [proj(p) for p in outer]
             # Gesloten ring: begin en eind vallen samen, dus in twee helften vereenvoudigen.
@@ -167,20 +122,14 @@ def region_map(geojson_path):
             if len(ring) < 4:
                 continue
             parts.append("M" + " ".join(f"{px:.0f},{py:.0f}" for px, py in ring) + "Z")
-            if area > biggest[0]:
-                biggest = (area, ring)
         if parts:
             fill = ' fill="url(#{p}-hatch)"' if cls == "m-control" else ""
             shapes.append(f'<path class="{cls}"{fill} d="{"".join(parts)}"/>')
-        if name == LABEL_REGION:
-            ring = biggest[1]
-            label_at = (sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring))
 
     w, h = (max_x - min_x) / 1000, (max_y - min_y) / 1000
-    lx, ly = label_at
     return f'''<svg class="map" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-labelledby="{{p}}-map-t {{p}}-map-d">
-  <title id="{{p}}-map-t">Toetsregio's en vergelijkingsregio's</title>
-  <desc id="{{p}}-map-d">Kaart van de 40 regio's van Nederland. Vier toetsregio's in de accentkleur: Noord-Friesland, Twente, Zuidoost-Noord-Brabant en Zuid-Limburg. Zes vergelijkingsregio's licht getint en gearceerd. Utrecht telt voor 18% mee in de vergelijking.</desc>
+  <title id="{{p}}-map-t">Regio's zonder advertenties en ter vergelijking</title>
+  <desc id="{{p}}-map-d">Kaart van de 40 regio's van Nederland. In zes regio's stonden de Meta-advertenties uit: Noord-Friesland, Zuidoost-Drenthe, Twente, Zuidoost-Noord-Brabant, Zuid-Limburg en Zeeuwsch-Vlaanderen. Zes regio's ter vergelijking zijn licht getint en gearceerd.</desc>
   <defs>
     <pattern id="{{p}}-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="5" height="5" class="m-hatch-bg"/>
@@ -188,10 +137,37 @@ def region_map(geojson_path):
     </pattern>
   </defs>
   {"".join(shapes)}
-  <circle cx="{lx:.0f}" cy="{ly:.0f}" r="4" class="m-pin"/>
-  <line x1="{lx - 4:.0f}" y1="{ly:.0f}" x2="{lx - 40:.0f}" y2="{ly:.0f}" class="m-lead"/>
-  <text x="{lx - 44:.0f}" y="{ly + 5:.0f}" text-anchor="end" class="m-label">Utrecht 18%</text>
 </svg>'''
+
+
+CHANNELS = [
+    ("Google Shopping", 2.30, "good", "verdient zichzelf terug", "jun 2026"),
+    ("Meta, nieuwe klanten", 2.10, "good", "verdient zichzelf terug", "nov 2026"),
+    ("Meta, retargeting", 0.40, "bad", "kost je geld", "mrt 2026"),
+]
+SCALE_MAX = 3.0
+LIMIT = 1.80
+
+
+def money(v):
+    return "€" + f"{v:.2f}".replace(".", ",")
+
+
+def channel_rows():
+    limit = f"{LIMIT / SCALE_MAX * 100:.1f}%"
+    rows = [f'<div class="r-scale"><span style="left:{limit}">jouw grens {money(LIMIT)}</span></div>']
+    for name, value, status, verdict, when in CHANNELS:
+        rows.append(
+            f'<div class="r-row">'
+            f'<span class="r-label">{name}</span>'
+            f'<span class="r-track"><span class="r-bar {status}" style="width:{value / SCALE_MAX * 100:.1f}%"></span>'
+            f'<span class="r-limit" style="left:{limit}"></span></span>'
+            f'<span class="r-val">{money(value)}</span>'
+            f'<span class="r-verdict"><span class="dot {status}"></span>{verdict}</span>'
+            f'<span class="r-when">getoetst {when}</span>'
+            f'</div>'
+        )
+    return "\n                ".join(rows)
 
 
 def report(prefix, bar_title, geojson_path):
@@ -200,51 +176,70 @@ def report(prefix, bar_title, geojson_path):
             <span class="mock-tag">Voorbeeld · verzonnen gegevens</span>
             {bar_title}
           </div>
-          <div class="mock-body">
-            <div class="roas">
-              <p class="roas-line">Meta zegt: <b>€4,20</b> per euro. Onze toets: <b>€1,40 tot €2,00</b>.</p>
-              <div class="hbar"><span>Volgens Meta</span><div class="hbar-track"><div class="hbar-fill" style="width:93.3%"></div></div></div>
-              <div class="hbar"><span>Onze toets</span><div class="hbar-track"><div class="hbar-range" style="left:31.1%;width:13.3%"></div></div></div>
+          <div class="mock-body report">
+            <div class="r-block r-answer">
+              <p class="r-kicker">Het antwoord</p>
+              <p class="r-headline"><strong>Je Meta-advertenties leveren minder op dan Meta zegt.</strong></p>
+              <div class="r-figures">
+                <p class="r-fig meta">Meta zegt: €1 levert<br><strong>€4,20</strong> op</p>
+                <p class="r-fig ours">Onze toets: €1 levert<br><strong>€1,40 tot €2,00</strong> op</p>
+              </div>
+              <p class="r-sub">Een deel van de klanten die Meta meetelt, had ook zonder advertentie gekocht.</p>
             </div>
 
-            <div class="report-grid">
-              <div class="panel">
-                <p class="panel-title">Wat er echt gebeurde, en wat er met advertenties was gebeurd</p>
-                {effect_chart().replace("{p}", prefix)}
-                <ul class="legend">
-                  <li><span class="swatch line sw-actual"></span>Echte omzet</li>
-                  <li><span class="swatch line sw-expected"></span>Met advertenties, volgens de vergelijking</li>
-                </ul>
+            <div class="r-block">
+              <p class="r-title">Wat levert elke €1 echt op?</p>
+              <div class="r-rows">
+                {channel_rows()}
               </div>
-              <div class="panel">
-                <p class="panel-title">Waar de toets draaide</p>
-                {region_map(geojson_path).replace("{p}", prefix)}
-                <ul class="legend">
-                  <li><span class="swatch sw-test"></span>Toetsregio</li>
-                  <li><span class="swatch sw-control"></span>Vergelijkingsregio</li>
-                </ul>
-                <p class="map-note">Utrecht telt voor 18% mee in de vergelijking.</p>
-                <p class="map-credit">Kaart: CBS/PDOK, CC BY 4.0</p>
-              </div>
-              <div class="panel">
-                <p class="panel-title">De volgende €1.000 op Meta levert €900 tot €1.600 op</p>
-                {response_curve().replace("{p}", prefix)}
-                <p class="mock-muted">Extra budget op Meta per maand</p>
-              </div>
-              <div>
-                <div class="proposal">
-                  <p><strong>Voorstel:</strong> €3.000 minder retargeting, €2.000 meer nieuwe klanten.</p>
-                  <div class="mock-btns" aria-hidden="true"><span class="mock-btn primary">Goedkeuren</span></div>
+              <p class="r-note">Jouw grens: elke €1 moet minstens €1,80 opleveren. Dat rekenen we uit met je marge.</p>
+            </div>
+
+            <div class="r-block proposal">
+              <p class="r-title">Ons voorstel</p>
+              <p>Zet <strong>€5.000 minder</strong> op retargeting en <strong>€2.000 meer</strong> op Google Shopping.</p>
+              <p>Je geeft €3.000 per maand minder uit en houdt naar schatting <strong>€3.500 tot €4.500 meer winst</strong> over.</p>
+              <p class="mock-muted">Waarom Google Shopping? Daar levert de volgende €1.000 naar verwachting nog €2.000 op.</p>
+              <div class="mock-btns" aria-hidden="true"><span class="mock-btn primary">Ja, doen</span><span class="mock-btn">Nee</span></div>
+              <p class="mock-muted" id="toegang-regel">Pas na jouw ja verandert er iets.</p>
+            </div>
+
+            <div class="r-block">
+              <p class="r-title">Hoe zeker is dit?</p>
+              <div class="meter"><span>twijfel</span><span>redelijk</span><span class="on">zeker genoeg</span></div>
+              <p class="r-note">Zeker genoeg om op te beslissen. In 9 van de 10 gevallen ligt het echte cijfer tussen €1,40 en €2,00.</p>
+            </div>
+
+            <div class="r-block r-method">
+              <p class="r-title">Zo hebben we het gemeten</p>
+              <div class="r-method-grid">
+                <div class="panel">
+                  <p class="panel-title">In 6 van de 40 regio's stonden je Meta-advertenties 4 weken uit.</p>
+                  {region_map(geojson_path).replace("{p}", prefix)}
+                  <ul class="legend">
+                    <li><span class="swatch sw-test"></span>advertenties uit</li>
+                    <li><span class="swatch sw-control"></span>ter vergelijking</li>
+                  </ul>
+                  <p class="map-credit">Kaart: CBS/PDOK, CC BY 4.0</p>
                 </div>
-                <div class="panel logbook">
-                  <p class="panel-title">Eerdere toetsen</p>
-                  <ol>
-                    <li><time>mrt 2026</time>Meta retargeting: €0,40 per euro. Budget verlaagd.</li>
-                    <li><time>jun 2026</time>Google Shopping: €2,30 per euro. Budget gelijk gehouden.</li>
-                    <li><time>sep 2026</time>Meta nieuwe klanten: €1,90 per euro. Budget verhoogd.</li>
-                  </ol>
+                <div class="panel">
+                  <p class="panel-title">In de regio's zonder advertenties zakte de omzet. Dat verschil leveren je advertenties echt op.</p>
+                  {effect_chart().replace("{p}", prefix)}
+                  <ul class="legend">
+                    <li><span class="swatch line sw-actual"></span>Echte omzet</li>
+                    <li><span class="swatch line sw-expected"></span>Verwacht als de advertenties aan waren gebleven</li>
+                  </ul>
                 </div>
               </div>
+            </div>
+
+            <div class="r-block logbook">
+              <p class="r-title">Eerdere toetsen</p>
+              <ol>
+                <li><span class="mark bad" aria-label="slecht">✗</span><time>mrt 2026</time><span>Meta retargeting: €0,40 per €1. Budget verlaagd.</span></li>
+                <li><span class="mark good" aria-label="goed">✓</span><time>jun 2026</time><span>Google Shopping: €2,30 per €1. Budget gelijk gehouden.</span></li>
+                <li><span class="mark good" aria-label="goed">✓</span><time>nov 2026</time><span>Meta nieuwe klanten: €2,10 per €1. Budget verhoogd.</span></li>
+              </ol>
             </div>
           </div>
         </div>'''
