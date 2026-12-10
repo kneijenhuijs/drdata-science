@@ -1,3 +1,14 @@
 # drdata.science
 
 Landingspagina's voor de fake-door-test (Venturarium stap 1d). Plan: zie BUILDPLAN.md.
+
+## Lokaal bekijken
+`python3 -m http.server 8765` in de root, dan http://localhost:8765/.
+
+## OG-afbeeldingen en screenshots opnieuw maken
+Met de server aan: `node tools/render.cjs` (vereist `playwright`; bv. `NODE_PATH=<pad>/node_modules`).
+Schrijft `assets/og/*.png` en `docs/screenshots/*.png`.
+
+## Kit
+Het form-ID staat op één plek: `KIT_FORM_ID` in `assets/form.js`. Custom fields in Kit:
+`ll_source`, `utm_campaign`, `utm_content`, `ad_budget`, `company_website`, `consent`.

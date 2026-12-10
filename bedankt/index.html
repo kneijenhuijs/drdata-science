@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bijna klaar | Dr. Data Science</title>
+  <meta name="description" content="Bevestig je aanmelding via de mail die je net kreeg.">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhoud">Naar de inhoud</a>
+  <header class="site-header">
+    <div class="wrap"><a class="brand" href="/">Dr. Data Science</a></div>
+  </header>
+
+  <main id="inhoud">
+    <div class="wrap">
+      <section class="hero">
+        <h1>Bijna klaar: bevestig je aanmelding via de mail die je net kreeg.</h1>
+        <p class="lead" id="aanbod-zin">Pas na die bevestiging sta je op de wachtlijst.</p>
+        <p>Geen mail gezien? Kijk in je spam- of promotiemap. Nog steeds niets? Mail naar <a href="mailto:koen@drdata.science">koen@drdata.science</a>.</p>
+        <p><a href="/">Terug naar de homepage</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Dr. Data Science</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:koen@drdata.science">koen@drdata.science</a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var zinnen = {
+        meetlaag: "Na je bevestiging sta je op de wachtlijst voor de Meetlaag. We mailen je zodra de eerste groep begint, met de gratis check van je budget als eerste stap.",
+        outbound: "Na je bevestiging sta je op de wachtlijst voor Outbound op koopsignalen. We mailen je zodra de eerste groep begint.",
+        msp: "Na je bevestiging sta je op de wachtlijst voor Afspraken voor MSP's. We mailen je zodra de eerste groep begint."
+      };
+      var p = new URLSearchParams(window.location.search).get("p");
+      if (p && Object.prototype.hasOwnProperty.call(zinnen, p)) {
+        document.getElementById("aanbod-zin").textContent = zinnen[p];
+      }
+    })();
+  </script>
+</body>
+</html>

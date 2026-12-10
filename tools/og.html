@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>OG-afbeelding</title>
+  <style>
+    html, body { margin: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      box-sizing: border-box;
+      padding: 72px 80px;
+      background: #fbfaf7;
+      color: #1b1f24;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      border-top: 16px solid #0f5a5e;
+    }
+    .eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0f5a5e; margin-bottom: 28px; }
+    h1 { font-size: 60px; line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 1000px; }
+    .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; color: #4a525c; }
+    .foot strong { color: #1b1f24; }
+  </style>
+</head>
+<body>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <div class="foot"><strong>Dr. Data Science</strong><span id="meta">drdata.science</span></div>
+  <script>
+    var pages = {
+      home: ["Systemen die meten en verkopen", "Meetlaag, outbound op koopsignalen en afspraken voor MSP's.", "drdata.science"],
+      meetlaag: ["Meetlaag voor webshops", "Je platform zegt dat je advertenties werken. Wij testen het.", "drdata.science/meetlaag"],
+      outbound: ["Outbound op koopsignalen", "Outbound zoals een leadgenbureau het doet, voor de helft van de prijs.", "drdata.science/outbound"],
+      msp: ["Afspraken voor MSP's", "Elke maand gesprekken met MKB'ers die nú IT-pijn hebben.", "drdata.science/msp"]
+    };
+    var p = pages[new URLSearchParams(location.search).get("p")] || pages.home;
+    document.getElementById("eyebrow").textContent = p[0];
+    document.getElementById("title").textContent = p[1];
+    document.getElementById("meta").textContent = p[2];
+  </script>
+</body>
+</html>

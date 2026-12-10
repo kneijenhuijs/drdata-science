@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /bedankt/
+Disallow: /docs/
+Disallow: /tools/
