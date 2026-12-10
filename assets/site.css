@@ -517,8 +517,6 @@ section + section { border-top: 1px solid var(--line); }
 @media (min-width: 48rem) {
   .card.has-visual { grid-template-columns: 1fr 1fr; }
   .r-figures { grid-template-columns: 1fr 1fr; }
-  .r-row { grid-template-columns: 11rem 1fr 3.5rem 12rem 7rem; grid-template-areas: "label track val verdict when"; }
-  .r-scale { margin-left: calc(11rem + 0.75rem); margin-right: calc(3.5rem + 12rem + 7rem + 2.25rem); }
   .r-method-grid { grid-template-columns: 1fr 1.4fr; align-items: start; }
 }
 @media (min-width: 64rem) {
@@ -526,4 +524,11 @@ section + section { border-top: 1px solid var(--line); }
   .msp-grid { grid-template-columns: 1.6fr 1fr; align-items: start; }
   .bureau-visual { grid-template-columns: 1fr 14rem; align-items: start; }
   .bureau-visual .overview { order: 2; }
+}
+
+/* Rapportrijen naast elkaar alleen als het rapport zelf breed genoeg is (op /bureaus/ staat het naast de lijst). */
+.r-rows { container-type: inline-size; }
+@container (min-width: 48rem) {
+  .r-row { grid-template-columns: 11rem 1fr 3.5rem 12rem 7rem; grid-template-areas: "label track val verdict when"; }
+  .r-scale { margin-left: calc(11rem + 0.75rem); margin-right: calc(3.5rem + 12rem + 7rem + 2.25rem); }
 }
