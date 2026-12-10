@@ -404,6 +404,8 @@ main > .band:has(.simple-hero) { flex: 1; }
 .site-footer a { color: var(--band-soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer a:hover { color: var(--band-ink); }
 .site-footer .foot-brand { color: var(--band-ink); font-weight: 650; margin-right: auto; }
+.site-footer .foot-brand:has(+ .kvk:not([hidden])) { margin-right: 0; }
+.site-footer .kvk { margin-right: auto; }
 
 /* ---------- Hub ---------- */
 .hub-hero { padding: 4.5rem 0 5rem; }
@@ -458,6 +460,8 @@ main > .band:has(.simple-hero) { flex: 1; }
 }
 @media (max-width: 47.99rem) {
   .lockup-txt { flex-direction: column; gap: 0; }
+  .lockup { min-width: 0; }
+  .lockup-name { font-size: 1.0625rem; }
   .lockup-by { border: 0; padding: 0; font-size: 0.75rem; }
   .hero { padding: 2.25rem 0 9rem; }
   .lead { font-size: 1.0625rem; }
@@ -494,7 +498,7 @@ main > .band:has(.simple-hero) { flex: 1; }
 .app-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .price-table.tiers td:nth-child(2) { color: var(--soft); }
 @media (max-width: 47.99rem) {
-  .top-cta { display: inline-flex; padding: 0 0.8rem; font-size: 0.875rem; }
+  .top-cta { display: inline-flex; padding: 0 0.8rem; font-size: 0.875rem; white-space: nowrap; flex-shrink: 0; }
   .visual { display: flex; flex-direction: column; }
   .visual figcaption { order: -1; margin: 0 0 0.6rem; color: var(--band-soft); }
   .chart .c-axis { font-size: 15px; }
