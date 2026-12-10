@@ -7,14 +7,14 @@ const path = require("path");
 const BASE = process.env.BASE_URL || "http://localhost:8765";
 const ROOT = path.resolve(__dirname, "..");
 
-const ogPages = ["home", "meetlaag", "outbound", "msp"];
+const ogPages = ["home", "advertentietest", "klantenzoeker", "msp"];
 const pages = [
   ["home", "/"],
-  ["meetlaag", "/meetlaag/"],
-  ["outbound", "/outbound/"],
+  ["advertentietest", "/advertentietest/"],
+  ["klantenzoeker", "/klantenzoeker/"],
   ["msp", "/msp/"],
   ["privacy", "/privacy/"],
-  ["bedankt", "/bedankt/?p=meetlaag"],
+  ["bedankt", "/bedankt/?p=advertentietest"],
   ["404", "/404.html"],
 ];
 const viewports = [

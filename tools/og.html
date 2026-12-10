@@ -29,10 +29,10 @@
   <div class="foot"><strong>Dr. Data Science</strong><span id="meta">drdata.science</span></div>
   <script>
     var pages = {
-      home: ["Systemen die meten en verkopen", "Meetlaag, outbound op koopsignalen en afspraken voor MSP's.", "drdata.science"],
-      meetlaag: ["Meetlaag voor webshops", "Je platform zegt dat je advertenties werken. Wij testen het.", "drdata.science/meetlaag"],
-      outbound: ["Outbound op koopsignalen", "Outbound zoals een leadgenbureau het doet, voor de helft van de prijs.", "drdata.science/outbound"],
-      msp: ["Afspraken voor MSP's", "Elke maand gesprekken met MKB'ers die nú IT-pijn hebben.", "drdata.science/msp"]
+      home: ["Dr. Data Science", "Slimme systemen die je meer klanten opleveren en minder verspild advertentiegeld.", "drdata.science"],
+      advertentietest: ["Advertentietest voor webshops", "Leveren je advertenties echt geld op?", "drdata.science/advertentietest"],
+      klantenzoeker: ["Klantenzoeker voor B2B-bedrijven", "Nieuwe klanten, zonder dat je zelf hoeft te zoeken of te schrijven.", "drdata.science/klantenzoeker"],
+      msp: ["Klantenzoeker voor IT-bedrijven", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "drdata.science/msp"]
     };
     var p = pages[new URLSearchParams(location.search).get("p")] || pages.home;
     document.getElementById("eyebrow").textContent = p[0];

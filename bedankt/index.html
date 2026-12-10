@@ -35,9 +35,9 @@
   <script>
     (function () {
       var zinnen = {
-        meetlaag: "Na je bevestiging sta je op de wachtlijst voor de Meetlaag. We mailen je zodra de eerste groep begint, met de gratis check van je budget als eerste stap.",
-        outbound: "Na je bevestiging sta je op de wachtlijst voor Outbound op koopsignalen. We mailen je zodra de eerste groep begint.",
-        msp: "Na je bevestiging sta je op de wachtlijst voor Afspraken voor MSP's. We mailen je zodra de eerste groep begint."
+        advertentietest: "Na je bevestiging sta je op de wachtlijst voor de Advertentietest. We mailen je zodra de eerste groep begint. De gratis check van je budget is dan de eerste stap.",
+        klantenzoeker: "Na je bevestiging sta je op de wachtlijst voor de Klantenzoeker. We mailen je zodra de eerste groep begint.",
+        msp: "Na je bevestiging sta je op de wachtlijst voor de Klantenzoeker voor IT-bedrijven. We mailen je zodra de eerste groep begint."
       };
       var p = new URLSearchParams(window.location.search).get("p");
       if (p && Object.prototype.hasOwnProperty.call(zinnen, p)) {
