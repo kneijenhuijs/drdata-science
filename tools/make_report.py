@@ -7,7 +7,8 @@ Gebruik:
   curl -o corop.json "https://service.pdok.nl/cbs/gebiedsindelingen/2024/wfs/v1_0?request=GetFeature&service=WFS&version=2.0.0&typeName=gebiedsindelingen:coropgebied_gegeneraliseerd&outputFormat=json"
   python3 tools/make_report.py corop.json
 
-Het script vervangt het blok tussen <!-- gen:report --> en <!-- /gen:report -->
+Het script vervangt de blokken tussen <!-- gen:report --> / <!-- /gen:report --> (de tegels in het
+appvenster) en <!-- gen:fieldmap --> / <!-- /gen:fieldmap --> (de kaart in de donkere band)
 in advertentietest/index.html en bureaus/index.html.
 """
 
@@ -170,49 +171,35 @@ def channel_rows():
     return "\n                ".join(rows)
 
 
-def report(prefix, bar_title, geojson_path):
-    return f'''<div class="mock">
-          <div class="mock-bar">
-            <span class="mock-tag">Voorbeeld · verzonnen gegevens</span>
-            {bar_title}
-          </div>
-          <div class="mock-body report">
-            <div class="r-block r-answer">
+def report(prefix, geojson_path):
+    return f'''<div class="app-grid">
+            <div class="tile">
               <p class="r-kicker">Het antwoord</p>
-              <p class="r-headline"><strong>Je Meta-advertenties leveren minder op dan Meta zegt.</strong></p>
+              <p class="r-headline">Je Meta-advertenties leveren minder op dan Meta zegt.</p>
               <div class="r-figures">
-                <p class="r-fig meta">Meta zegt: €1 levert<br><strong>€4,20</strong> op</p>
-                <p class="r-fig ours">Onze toets: €1 levert<br><strong>€1,40 tot €2,00</strong> op</p>
+                <p class="r-fig meta">Meta zegt: €1 levert<strong>€4,20</strong> op</p>
+                <p class="r-fig ours">Onze toets: €1 levert<strong>€1,40 tot €2,00</strong> op</p>
               </div>
               <p class="r-sub">Een deel van de klanten die Meta meetelt, had ook zonder advertentie gekocht.</p>
             </div>
-
-            <div class="r-block">
-              <p class="r-title">Wat levert elke €1 echt op?</p>
+            <div class="tile t-proposal">
+              <p class="tile-title">Ons voorstel</p>
+              <p>Zet <strong>€5.000 minder</strong> op retargeting en <strong>€2.000 meer</strong> op Google Shopping.</p>
+              <p>Je geeft €3.000 per maand minder uit en houdt naar schatting <strong>€3.500 tot €4.500 meer winst</strong> over.</p>
+              <p class="app-muted">Waarom Google Shopping? Daar levert de volgende €1.000 naar verwachting nog €2.000 op.</p>
+              <div class="app-btns"><span class="app-btn primary">Ja, doen</span><span class="app-btn">Nee</span></div>
+              <p class="app-muted">Na jouw ja passen wij het aan in je advertentieaccount. Je ziet elke wijziging terug in je logboek.</p>
+            </div>
+            <div class="tile span-all">
+              <p class="tile-title">Wat levert elke €1 echt op?</p>
               <div class="r-rows">
                 {channel_rows()}
               </div>
               <p class="r-note">Jouw grens: elke €1 moet minstens €1,80 opleveren. Dat rekenen we uit met je marge.</p>
             </div>
-
-            <div class="r-block proposal">
-              <p class="r-title">Ons voorstel</p>
-              <p>Zet <strong>€5.000 minder</strong> op retargeting en <strong>€2.000 meer</strong> op Google Shopping.</p>
-              <p>Je geeft €3.000 per maand minder uit en houdt naar schatting <strong>€3.500 tot €4.500 meer winst</strong> over.</p>
-              <p class="mock-muted">Waarom Google Shopping? Daar levert de volgende €1.000 naar verwachting nog €2.000 op.</p>
-              <div class="mock-btns" aria-hidden="true"><span class="mock-btn primary">Ja, doen</span><span class="mock-btn">Nee</span></div>
-              <p class="mock-muted" id="toegang-regel">Na jouw ja passen wij het aan in je advertentieaccount. Je ziet elke wijziging terug in je logboek.</p>
-            </div>
-
-            <div class="r-block">
-              <p class="r-title">Hoe zeker is dit?</p>
-              <div class="meter"><span>twijfel</span><span>redelijk</span><span class="on">zeker genoeg</span></div>
-              <p class="r-note">Zeker genoeg om op te beslissen. In 9 van de 10 gevallen ligt het echte cijfer tussen €1,40 en €2,00.</p>
-            </div>
-
-            <div class="r-block r-method">
-              <p class="r-title">Zo hebben we het gemeten</p>
-              <div class="r-method-grid">
+            <div class="tile span-all">
+              <p class="tile-title">Zo hebben we het gemeten</p>
+              <div class="method-grid">
                 <div class="panel">
                   <p class="panel-title">In 6 van de 40 regio's stonden je Meta-advertenties 4 weken uit.</p>
                   {region_map(geojson_path).replace("{p}", prefix)}
@@ -232,33 +219,41 @@ def report(prefix, bar_title, geojson_path):
                 </div>
               </div>
             </div>
-
-            <div class="r-block logbook">
-              <p class="r-title">Eerdere toetsen</p>
+            <div class="tile">
+              <p class="tile-title">Hoe zeker is dit?</p>
+              <div class="meter"><span>twijfel</span><span>redelijk</span><span class="on">zeker genoeg</span></div>
+              <p class="r-note">Zeker genoeg om op te beslissen. In 9 van de 10 gevallen ligt het echte cijfer tussen €1,40 en €2,00.</p>
+            </div>
+            <div class="tile log">
+              <p class="tile-title">Eerdere toetsen</p>
               <ol>
-                <li><span class="mark bad" aria-label="slecht">✗</span><time>mrt 2026</time><span>Meta retargeting: €0,40 per €1. Budget verlaagd.</span></li>
-                <li><span class="mark good" aria-label="goed">✓</span><time>jun 2026</time><span>Google Shopping: €2,30 per €1. Budget gelijk gehouden.</span></li>
-                <li><span class="mark good" aria-label="goed">✓</span><time>nov 2026</time><span>Meta nieuwe klanten: €2,10 per €1. Budget verhoogd.</span></li>
+                <li><span class="mark-bad" aria-label="slecht">✗</span><time>mrt 2026</time><span>Meta retargeting: €0,40 per €1. Budget verlaagd.</span></li>
+                <li><span class="mark-good" aria-label="goed">✓</span><time>jun 2026</time><span>Google Shopping: €2,30 per €1. Budget gelijk gehouden.</span></li>
+                <li><span class="mark-good" aria-label="goed">✓</span><time>nov 2026</time><span>Meta nieuwe klanten: €2,10 per €1. Budget verhoogd.</span></li>
               </ol>
             </div>
-          </div>
-        </div>'''
+          </div>'''
 
 
-def inject(path, block):
+def field_map(prefix, geojson_path):
+    """Dezelfde kaart, als decoratieve signatuur in de donkere band (aria-hidden)."""
+    svg = region_map(geojson_path).replace("{p}", prefix)
+    svg = re.sub(r"\s*<title.*?</title>|\s*<desc.*?</desc>", "", svg, flags=re.S)
+    return svg.replace('class="map"', 'class="fieldmap"').replace(' role="img"', ' aria-hidden="true" focusable="false"').replace(
+        f' aria-labelledby="{prefix}-map-t {prefix}-map-d"', ""
+    )
+
+
+def inject(path, name, block):
     html = path.read_text()
-    pattern = re.compile(r"(<!-- gen:report -->).*?(<!-- /gen:report -->)", re.S)
-    assert pattern.search(html), f"marker gen:report ontbreekt in {path}"
-    path.write_text(pattern.sub(lambda m: m.group(1) + "\n        " + block + "\n        " + m.group(2), html))
+    pattern = re.compile(rf"(<!-- gen:{name} -->).*?(<!-- /gen:{name} -->)", re.S)
+    assert pattern.search(html), f"marker gen:{name} ontbreekt in {path}"
+    path.write_text(pattern.sub(lambda m: m.group(1) + "\n          " + block + "\n          " + m.group(2), html))
 
 
 if __name__ == "__main__":
     geo = sys.argv[1]
-    inject(
-        ROOT / "advertentietest" / "index.html",
-        report("at", "<span><strong>Maandrapport</strong> · Voorbeeldshop B.V. · november 2026</span>", geo),
-    )
-    inject(
-        ROOT / "bureaus" / "index.html",
-        report("bu", '<span class="agency-logo">Jouw bureau</span><span><strong>Maandrapport</strong> · Voorbeeldshop B.V. · november 2026</span>', geo),
-    )
+    for page, prefix in (("advertentietest", "at"), ("bureaus", "bu")):
+        path = ROOT / page / "index.html"
+        inject(path, "report", report(prefix, geo))
+        inject(path, "fieldmap", field_map(f"{prefix}f", geo))

@@ -4,42 +4,49 @@
   <meta charset="utf-8">
   <title>OG-afbeelding</title>
   <style>
+    @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); }
     html, body { margin: 0; }
     body {
-      width: 1200px;
-      height: 630px;
-      box-sizing: border-box;
-      padding: 72px 80px;
-      background: #fbfaf7;
-      color: #1b1f24;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      border-top: 16px solid #0f5a5e;
+      width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 80px 60px;
+      background: #08131f; color: #eef3f7;
+      font-family: "Schibsted Grotesk", system-ui, sans-serif;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
     }
-    .eyebrow { font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0f5a5e; margin-bottom: 28px; }
-    h1 { font-size: 60px; line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 1000px; }
-    .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; color: #4a525c; }
-    .foot strong { color: #1b1f24; }
+    .lockup { display: flex; align-items: center; gap: 18px; }
+    .lockup img { width: 64px; height: 64px; }
+    .name { font-size: 34px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+    .by { font-size: 22px; color: #aebdca; margin-top: 4px; }
+    .who { margin-top: 64px; font-size: 26px; font-weight: 600; color: #3fd9b8; }
+    h1 { font-size: 68px; line-height: 1.04; letter-spacing: -0.032em; font-weight: 760; margin: 14px 0 0; max-width: 940px; }
+    .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; color: #aebdca; }
+    .foot strong { color: #eef3f7; font-weight: 600; }
+    .grid { position: absolute; right: -40px; top: 40px; display: grid; grid-template-columns: repeat(6, 34px); gap: 14px; opacity: 0.5; }
+    .grid i { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid rgba(174, 189, 202, 0.35); }
+    .grid i.lit { background: #3fd9b8; border-color: #3fd9b8; }
   </style>
 </head>
 <body>
-  <div class="eyebrow" id="eyebrow"></div>
+  <div class="grid" aria-hidden="true" id="grid"></div>
+  <div class="lockup"><img id="mark" alt=""><div><div class="name" id="name"></div><div class="by" id="by"></div></div></div>
+  <div class="who" id="who"></div>
   <h1 id="title"></h1>
-  <div class="foot"><strong>Dr. Data Science</strong><span id="meta">drdata.science</span></div>
+  <div class="foot"><strong id="price"></strong><span id="meta"></span></div>
   <script>
     var pages = {
-      home: ["Dr. Data Science", "Slimme systemen die je meer klanten opleveren en minder verspild advertentiegeld.", "drdata.science"],
-      advertentietest: ["Advertentietest voor webshops", "Weet wat je advertenties écht opleveren.", "drdata.science/advertentietest"],
-      bureaus: ["Advertentietest voor bureaus", "Laat je klanten zien wat jouw campagnes écht opleveren.", "drdata.science/bureaus"],
-      klantenzoeker: ["Klantenzoeker voor B2B-bedrijven", "Nieuwe klanten, zonder dat je zelf hoeft te zoeken of te schrijven.", "drdata.science/klantenzoeker"],
-      msp: ["Klantenzoeker voor IT-bedrijven", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "drdata.science/msp"]
+      home: ["dds", "Dr. Data Science", "", "", "Slimme systemen die je meer klanten opleveren en minder verspild advertentiegeld.", "", "drdata.science"],
+      advertentietest: ["advertentietest", "Advertentietest", "door Dr. Data Science", "Voor webshops", "Weet wat je advertenties écht opleveren.", "Vanaf €790 per maand · start voorjaar 2027", "drdata.science/advertentietest"],
+      bureaus: ["bureaus", "Advertentietest voor bureaus", "door Dr. Data Science", "Voor performance-bureaus", "Laat je klanten zien wat jouw campagnes écht opleveren.", "Start voorjaar 2027", "drdata.science/bureaus"],
+      klantenzoeker: ["klantenzoeker", "Klantenzoeker", "door Dr. Data Science", "Voor B2B-bedrijven", "Nieuwe klanten, zonder dat je zelf hoeft te zoeken of te schrijven.", "€450 per maand · start voorjaar 2027", "drdata.science/klantenzoeker"],
+      msp: ["msp", "Klantenzoeker voor IT", "door Dr. Data Science", "Voor IT-dienstverleners", "Elke maand kennismakingen met MKB'ers die nú IT-hulp nodig hebben.", "€1.000 per maand · start voorjaar 2027", "drdata.science/msp"]
     };
     var key = new URLSearchParams(location.search).get("p");
     var p = key && Object.hasOwn(pages, key) ? pages[key] : pages.home;
-    document.getElementById("eyebrow").textContent = p[0];
-    document.getElementById("title").textContent = p[1];
-    document.getElementById("meta").textContent = p[2];
+    document.getElementById("mark").src = "/assets/icons/" + p[0] + ".svg";
+    ["name", "by", "who", "title", "price", "meta"].forEach(function (id, i) { document.getElementById(id).textContent = p[i + 1]; });
+    var lit = { 4: 1, 15: 1, 26: 1 };
+    var grid = document.getElementById("grid");
+    if (p[0] !== "klantenzoeker" && p[0] !== "msp") grid.remove();
+    for (var i = 0; grid.isConnected && i < 48; i++) { var c = document.createElement("i"); if (lit[i]) c.className = "lit"; grid.appendChild(c); }
   </script>
 </body>
 </html>

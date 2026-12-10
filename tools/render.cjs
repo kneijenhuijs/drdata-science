@@ -24,7 +24,7 @@ const viewports = [
 ];
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const name of ogPages) {
