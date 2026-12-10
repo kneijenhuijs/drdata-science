@@ -382,6 +382,66 @@ section + section { border-top: 1px solid var(--line); }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; }
 .panel-title { font-size: 0.8125rem; font-weight: 600; margin: 0 0 0.4rem; }
 
+/* Rapport */
+.roas { display: grid; gap: 0.5rem; }
+.roas-line { margin: 0 0 0.25rem; font-size: 1.0625rem; }
+.roas-line b { font-size: 1.25rem; letter-spacing: -0.01em; }
+.hbar { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 0.6rem; font-size: 0.8125rem; color: var(--ink-soft); }
+.hbar-track { position: relative; height: 0.9rem; background: #efede7; border-radius: 3px; }
+.hbar-fill { height: 100%; border-radius: 3px; background: #9aa3ad; }
+.hbar-range { position: absolute; top: 0; height: 100%; border-radius: 3px; background: var(--accent); }
+.report-grid { display: grid; gap: 1rem; margin-top: 1.1rem; }
+.chart { display: block; width: 100%; height: auto; }
+.chart .c-grid { stroke: #e6e3dc; stroke-width: 1; }
+.chart .c-axis { fill: #5d6570; font-size: 10.5px; }
+.chart .c-test { fill: #f3efe6; }
+.chart .c-band { fill: var(--accent-tint); }
+.chart .c-expected { fill: none; stroke: #7d8791; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.chart .c-actual { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart .c-gap { stroke: var(--ink); stroke-width: 1.4; }
+.chart .c-dot { fill: var(--ink); }
+.chart .c-note { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0.4rem 0 0; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--ink-soft); }
+.legend li { display: flex; align-items: center; gap: 0.35rem; }
+.swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; }
+.swatch.line { height: 0.2rem; }
+.sw-actual, .sw-test { background: var(--accent); }
+.sw-expected { background: #7d8791; }
+.sw-control { background: #a9cbc8; }
+.map { display: block; width: 100%; max-width: 15rem; height: auto; margin: 0 auto; }
+.map path { stroke: #ffffff; stroke-width: 0.8; stroke-linejoin: round; }
+.map .m-test { fill: var(--accent); }
+.map .m-control { fill: #a9cbc8; }
+.map .m-rest { fill: #e6e3dc; }
+.map .m-pin { fill: var(--ink); }
+.map .m-lead { stroke: var(--ink); stroke-width: 1; }
+.map .m-label { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.map-note { font-size: 0.8125rem; margin: 0.4rem 0 0; }
+.map-credit { font-size: 0.6875rem; color: var(--ink-soft); margin: 0.35rem 0 0; }
+.proposal { border: 1px solid #c9dcda; background: var(--accent-tint); border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem; }
+.proposal p { margin: 0; }
+.logbook ol { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; }
+.logbook li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+.logbook li:first-child { border-top: 0; }
+.logbook time { color: var(--ink-soft); white-space: nowrap; }
+.agency-logo { font-weight: 700; color: var(--ink); border: 1px dashed #8a919a; border-radius: 4px; padding: 0.05rem 0.45rem; }
+
+/* Bureau-overzicht */
+.bureau-visual { display: grid; gap: 1rem; }
+.overview .overview-row { padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.overview .overview-row:first-child { border-top: 0; }
+.overview .overview-row b { font-size: 1rem; }
+
+/* Prijstabel */
+.table-scroll { overflow-x: auto; }
+.price-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.price-table caption { text-align: left; color: var(--ink-soft); font-size: 0.9375rem; padding-bottom: 0.5rem; }
+.price-table th, .price-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--line); }
+.price-table thead th { font-size: 0.875rem; color: var(--ink-soft); font-weight: 600; }
+.price-table tbody th { font-weight: 600; }
+.price-table td { white-space: nowrap; }
+.price-table td:nth-child(2) { font-weight: 700; }
+
 /* Inbox */
 .funnel { display: grid; gap: 0.4rem; margin-bottom: 1rem; }
 .funnel-row { display: grid; grid-template-columns: 1fr; gap: 0.2rem; font-size: 0.8125rem; }
@@ -412,8 +472,11 @@ section + section { border-top: 1px solid var(--line); }
 
 @media (min-width: 48rem) {
   .card.has-visual { grid-template-columns: 1fr 1fr; }
+  .report-grid { grid-template-columns: 1.4fr 1fr; }
 }
 @media (min-width: 64rem) {
   .visual-wide { width: 58rem; margin-left: calc(50% - 29rem); }
   .msp-grid { grid-template-columns: 1.6fr 1fr; align-items: start; }
+  .bureau-visual { grid-template-columns: 1fr 14rem; align-items: start; }
+  .bureau-visual .overview { order: 2; }
 }

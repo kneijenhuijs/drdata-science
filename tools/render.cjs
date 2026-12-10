@@ -7,10 +7,11 @@ const path = require("path");
 const BASE = process.env.BASE_URL || "http://localhost:8765";
 const ROOT = path.resolve(__dirname, "..");
 
-const ogPages = ["home", "advertentietest", "klantenzoeker", "msp"];
+const ogPages = ["home", "advertentietest", "bureaus", "klantenzoeker", "msp"];
 const pages = [
   ["home", "/"],
   ["advertentietest", "/advertentietest/"],
+  ["bureaus", "/bureaus/"],
   ["klantenzoeker", "/klantenzoeker/"],
   ["msp", "/msp/"],
   ["privacy", "/privacy/"],

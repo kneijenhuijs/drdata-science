@@ -5,10 +5,11 @@ Doel: per aanbod meten hoeveel bezoekers zich op de wachtlijst zetten. Dit is de
 ## Pagina's
 | Pad | Aanbod | Doelgroep | Prijs |
 |---|---|---|---|
-| `/advertentietest/` | Advertentietest: onafhankelijke incrementaliteitstest van advertenties, als abonnement op een systeem | NL/BE Shopify-webshops met €20–50k advertentiebudget per maand | €490/mnd |
+| `/advertentietest/` | Advertentietest (beslistoets-motor): 2–4 geo-toetsen per jaar, maandrapport, model en budgetvoorstel, als abonnement op een systeem | Webshops met €30k+ advertentiebudget per maand | €790 / €1.190 / €1.590 per mnd (staffel naar budget) |
+| `/bureaus/` | Advertentietest voor performance-bureaus: dezelfde motor per webshopklant, rapport in de huisstijl van het bureau | Performance-bureaus met webshopklanten (€30k+ per maand) | €1.990/mnd t/m 5 webshops, daarna €390 per webshop |
 | `/klantenzoeker/` | Klantenzoeker: outbound op basis van koopsignalen; het systeem schrijft, de klant keurt elk bericht goed en verstuurt zelf; alleen via LinkedIn | NL B2B-software en bureaus (5–50 medewerkers) | €450/mnd |
 | `/msp/` | Klantenzoeker voor IT-bedrijven: dezelfde motor als outbound, voor IT-dienstverleners, inclusief voorbereide antwoorden en afspraakplanning via de agendalink van de klant | Nederlandse MSP's | €1.000/mnd |
-| `/` | Korte hub met de drie aanbiedingen | — | — |
+| `/` | Korte hub met de vier aanbiedingen | — | — |
 | `/privacy/` | Privacyverklaring (AVG) | — | — |
 | `/bedankt/` | Bevestiging na aanmelding (redirect vanuit Kit) | — | — |
 
