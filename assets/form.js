@@ -11,12 +11,15 @@ const KIT_FORM_IDS = {
   // Alleen deze parameters mogen in het adres blijven staan. Andere parameters (fbclid, of per
   // ongeluk een e-mailadres of token in een link) halen we uit de adresbalk, zodat ze ook niet via
   // de Referer-header of het referrer-veld bij Kit terechtkomen.
-  var TOEGESTAAN = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  // Volgorde: campagne en advertentie eerst, zodat die altijd binnen de 500 tekens van het
+  // referrer-veld vallen. Elke waarde is na encoderen hooguit 120 tekens.
+  var TOEGESTAAN = ["utm_campaign", "utm_content", "utm_source", "utm_medium", "utm_term"];
   var params = new URLSearchParams(window.location.search);
   var schoon = new URLSearchParams();
   TOEGESTAAN.forEach(function (key) {
-    var v = params.get(key);
-    if (v) schoon.set(key, v.slice(0, 200));
+    var v = (params.get(key) || "").slice(0, 200);
+    while (v && encodeURIComponent(v).length > 120) v = v.slice(0, -1);
+    if (v) schoon.set(key, v);
   });
   var schoonAdres = window.location.origin + window.location.pathname + (schoon.toString() ? "?" + schoon.toString() : "");
   if (schoonAdres !== window.location.href.split("#")[0] && window.history && window.history.replaceState) {
