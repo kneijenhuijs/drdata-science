@@ -26,6 +26,18 @@ const KIT_FORM_IDS = {
       if (input) input.value = (params.get(key) || "").slice(0, 200);
     });
 
+    // Kit bewaart custom fields per persoon: een tweede aanmelding overschrijft de UTM's van de
+    // eerste. De referrer bewaart Kit per formulier-aanmelding, dus geven we het volledige
+    // pagina-adres (met UTM's) mee, als veld én via de referrer-policy in <head>.
+    var referrer = form.querySelector('input[name="referrer"]');
+    if (!referrer) {
+      referrer = document.createElement("input");
+      referrer.type = "hidden";
+      referrer.name = "referrer";
+      form.appendChild(referrer);
+    }
+    referrer.value = window.location.href.slice(0, 500);
+
     // Velden die alleen bij een bepaald antwoord horen. Zonder JS blijven ze gewoon zichtbaar.
     form.querySelectorAll("[data-show-if]").forEach(function (field) {
       var rule = field.getAttribute("data-show-if").split("=");
