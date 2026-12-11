@@ -16,10 +16,17 @@ const KIT_FORM_IDS = {
   var TOEGESTAAN = ["utm_campaign", "utm_content", "utm_source", "utm_medium", "utm_term"];
   var params = new URLSearchParams(window.location.search);
   var schoon = new URLSearchParams();
+  // Inkorten per hele Unicode-tekens (Array.from), zodat er nooit een halve emoji overblijft
+  // waarop encodeURIComponent een fout gooit. Gaat er toch iets mis, dan laten we die
+  // parameter weg: het formulier moet altijd blijven werken.
   TOEGESTAAN.forEach(function (key) {
-    var v = (params.get(key) || "").slice(0, 200);
-    while (v && encodeURIComponent(v).length > 120) v = v.slice(0, -1);
-    if (v) schoon.set(key, v);
+    try {
+      var tekens = Array.from(params.get(key) || "").slice(0, 200);
+      while (tekens.length && encodeURIComponent(tekens.join("")).length > 120) tekens.pop();
+      if (tekens.length) schoon.set(key, tekens.join(""));
+    } catch (e) {
+      /* parameter overslaan */
+    }
   });
   var schoonAdres = window.location.origin + window.location.pathname + (schoon.toString() ? "?" + schoon.toString() : "");
   if (schoonAdres !== window.location.href.split("#")[0] && window.history && window.history.replaceState) {
