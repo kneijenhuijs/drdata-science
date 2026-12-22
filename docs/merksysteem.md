@@ -26,7 +26,7 @@ De les: een merk is niet één logo of één kleur, maar een **systeem van onder
 | # | Nu | Eis |
 |---|---|---|
 | M1 | `assets/icons/dds.svg` als favicon, plus een icoon per aanbod (advertentietest, bureaus, klantenzoeker, msp). | Leg de varianten van Dr. Data vast: primair (woordmerk met teken) en beeldmerk (`dds.svg`). De iconen per aanbod zijn **sub-merken**: ze volgen de kleurrollen van het hoofdmerk en krijgen alleen een eigen accent. |
-| M2 | Alleen een SVG-favicon. | Voeg een PNG van 32 px, een apple-touch-icon van 180 px en monochroom wit en zwart toe. iOS en sommige mailprogramma's tonen geen SVG-favicon. |
+| M2 | Alleen een SVG-favicon. | Voeg een PNG van 32 px, een apple-touch-icon van 180 px, een app-icoon van 512 px en monochroom wit en zwart toe. iOS en sommige mailprogramma's tonen geen SVG-favicon. |
 | M3 | `--accent` per pagina in `assets/site.css`, met een hover-, tint- en lijnvariant. | Rollen vastleggen: primair, neutraal, accent (per aanbod) en tekst, met de contrastcheck (≥ 4,5:1), ook voor de accentkleur per aanbod. |
 | M4 | Eén familie: Schibsted Grotesk. | Rollen vastleggen: koppen en tekst zijn Schibsted Grotesk, interface ook, met een expliciete systeemfallback. Bron en licentie staan in de docs. |
 | M5 | - | Alleen als de advertentietest eigen beeld nodig heeft. Dan geldt het Merkdossier in Advertarium. |
