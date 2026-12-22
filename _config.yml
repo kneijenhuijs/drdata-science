@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll): interne documenten niet publiceren op drdata.science.
+# Hermes, 22 dec 2026: BUILDPLAN.md, PRODUCT.md, README.md en docs/ stonden publiek online.
+exclude:
+  - BUILDPLAN.md
+  - PRODUCT.md
+  - README.md
+  - docs/
+  - tools/
